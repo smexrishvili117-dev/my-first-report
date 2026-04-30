@@ -1,0 +1,81 @@
+// პუნქტი 1
+function biggerSquare(m, n) {
+  if (m === n) {
+    return m * n;
+  } else if (m > n) {
+    return m * m;
+  } else {
+    return n * n;
+  }
+}
+console.log("პუნქტი 1:", biggerSquare(3, 5));
+console.log("პუნქტი 1:", biggerSquare(4, 4));
+console.log("პუნქტი 1:", biggerSquare(7, 2));
+
+// პუნქტი 2
+function rangeSum(a, b) {
+  let min = Math.min(a, b);
+  let max = Math.max(a, b);
+  let sum = 0;
+  for (let i = min; i <= max; i++) {
+    sum += i;
+  }
+  return sum;
+}
+console.log("პუნქტი 2:", rangeSum(5, 9));
+console.log("პუნქტი 2:", rangeSum(4, 1));
+
+// პუნქტი 3
+function sayHello() {
+  console.log("hello world");
+}
+sayHello();
+
+// პუნქტი 4
+function fullNameSentence(firstname, lastname) {
+  return firstname + "-ს გვარია " + lastname;
+}
+console.log("პუნქტი 4:", fullNameSentence("გიორგი", "გიორგაძე"));
+
+// პუნქტი 5
+function oddSum(n) {
+  let sum = 0;
+  for (let i = 1; i <= n; i++) {
+    if (i % 2 !== 0) {
+      sum += i;
+    }
+  }
+  return sum;
+}
+console.log("პუნქტი 5:", oddSum(3));
+console.log("პუნქტი 5:", oddSum(7));
+
+// Car ობიექტი
+const car = {
+  make: "Toyota",
+  model: "Camry",
+  age: 5,
+  owners: [
+    { სახელი: "გიორგი", გვარი: "გიორგაძე", ასაკი: 21 },
+    { სახელი: "ანა", გვარი: "ანიძე", ასაკი: 34 },
+    { სახელი: "ია", გვარი: "იაძე", ასაკი: 18 },
+    { სახელი: "დოდო", გვარი: "დოდეშვილი", ასაკი: 57 }
+  ],
+  getOwnerCount() {
+    return this.owners.length;
+  }
+};
+
+// პუნქტი 6
+console.log("პუნქტი 6:", car.getOwnerCount());
+
+// პუნქტი 7
+function addOwner(სახელი, გვარი, ასაკი) {
+  car.owners.push({ სახელი, გვარი, ასაკი });
+}
+addOwner("სალომე", "სმეხრიშვილი", 20);
+
+// პუნქტი 8
+car.owners.forEach(function(owner) {
+  console.log("სახელი:", owner["სახელი"], "ასაკი:", owner["ასაკი"]);
+});
